@@ -107,6 +107,9 @@ public abstract class ExportHandler
 	/** A constant stating that we are using JEP parsing */
 	private static final Float JEP_TRUE = 1.0f;
 
+	/** Output-token suffix that loop bounds may end in, see getVarValue */
+	private static final String INTVAL_SUFFIX = ".INTVAL";
+
 	/** A map of output tokens to export */
 	private static final Map<String, Token> TOKEN_MAP = new HashMap<>();
 
@@ -240,6 +243,13 @@ public abstract class ExportHandler
 		{
 			String jepString = varString.substring(2, varString.length() - 1);
 			valueString = jepString.replace(';', ',');
+		}
+		// Loop bounds like FOR.1,((8-STRLEN[NAME])/2).INTVAL,... (text-sheet padding) end in the
+		// output-token suffix .INTVAL, which the formula parser does not know: the whole bound
+		// evaluated to 0 and the loop never ran. The result is truncated to an int anyway.
+		if (valueString.endsWith(INTVAL_SUFFIX))
+		{
+			valueString = valueString.substring(0, valueString.length() - INTVAL_SUFFIX.length());
 		}
 
 		return aPC.getVariableValue(valueString, "").intValue();
