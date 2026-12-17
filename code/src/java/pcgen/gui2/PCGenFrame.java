@@ -1052,8 +1052,8 @@ public final class PCGenFrame extends JFrame implements UIDelegate, CharacterSel
 		SourceSelectionFacade sources = CharacterManager.getRequiredSourcesForCharacter(pcgFile, this);
 		if (sources == null)
 		{
-			this.showErrorMessage(LanguageBundle.getFormattedString("in_loadPcNoSources", pcgFile),
-					LanguageBundle.getString("in_loadPcFailTtile"));
+			this.showErrorMessage(LanguageBundle.getString("in_loadPcFailTtile"),
+					LanguageBundle.getFormattedString("in_loadPcNoSources", pcgFile));
 		}
 		else if (!sources.getCampaigns().isEmpty())
 		{
@@ -1120,8 +1120,8 @@ public final class PCGenFrame extends JFrame implements UIDelegate, CharacterSel
 		else
 		{
 			// No character sources and no sources loaded.
-			this.showErrorMessage(LanguageBundle.getFormattedString("in_loadPcNoSources", pcgFile),
-					LanguageBundle.getString("in_loadPcFailTtile"));
+			this.showErrorMessage(LanguageBundle.getString("in_loadPcFailTtile"),
+					LanguageBundle.getFormattedString("in_loadPcNoSources", pcgFile));
 		}
 	}
 

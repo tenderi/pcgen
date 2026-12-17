@@ -119,6 +119,12 @@ public class BatchExporter
 
 		// Load data
 		SourceSelectionFacade sourcesForCharacter = CharacterManager.getRequiredSourcesForCharacter(file, uiDelegate);
+		if (sourcesForCharacter == null)
+		{
+			// the reason (unreadable file, unknown game mode or sources) is already logged
+			Logging.errorPrint("Cannot export " + file.getAbsolutePath() + ": its sources could not be determined");
+			return false;
+		}
 		Logging.log(Logging.INFO, "Loading sources " + sourcesForCharacter.getCampaigns() + " using game mode "
 			+ sourcesForCharacter.getGameMode());
 		SourceFileLoader loader = new SourceFileLoader(uiDelegate, sourcesForCharacter.getCampaigns(), sourcesForCharacter.getGameMode().get().getName());
@@ -175,6 +181,11 @@ public class BatchExporter
 
 		// Load data
 		SourceSelectionFacade sourcesForCharacter = CharacterManager.getRequiredSourcesForParty(file, uiDelegate);
+		if (sourcesForCharacter == null || sourcesForCharacter.getGameMode().get() == null)
+		{
+			Logging.errorPrint("Cannot export " + file.getAbsolutePath() + ": its sources could not be determined");
+			return false;
+		}
 		SourceFileLoader loader = new SourceFileLoader(uiDelegate, sourcesForCharacter.getCampaigns(), sourcesForCharacter.getGameMode().get().getName());
 		loader.run();
 
